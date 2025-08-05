@@ -6,8 +6,14 @@ from supervisor_agent import State, make_supervisor_node
 from tools import create_kedro_project, create_kedro_pipeline, add_example_node_code, add_example_pipeline_code
 from langgraph.types import Command
 
-openai_base_url = "..."
-openai_api_key = "..."
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+openai_base_url = os.getenv("OPENAI_BASE_URL")
+openai_api_key = os.getenv("OPENAI_API_KEY")
+
 llm = ChatOpenAI(model="gpt-4o", base_url=openai_base_url, api_key=openai_api_key)
 
 # Define role description for project creation agent
